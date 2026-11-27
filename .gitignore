@@ -2,6 +2,8 @@ bin/
 # results/ is generated; keep only the perf study's tables, plots and SASS loop listings
 results/*
 !results/perf/
+!results/triton/
+!results/cutlass/
 results/perf/sass_*.txt
 results/perf/ncu/*.ncu-rep
 results/perf/ncu/*.log
@@ -11,3 +13,7 @@ data/
 *.nsys-rep
 *.ncu-rep
 results.zip
+
+# CUTLASS is cloned at build time
+third_party/
+__pycache__/

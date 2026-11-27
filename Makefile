@@ -51,7 +51,24 @@ cpu-test: bin/test_cpu
 profile: bin/bert_infer bin/bench_gemm
 	./scripts/profile.sh $(DATA)
 
+# CUTLASS GEMMs (header-only): git clone https://github.com/NVIDIA/cutlass third_party/cutlass
+CUTLASS_DIR ?= third_party/cutlass
+bin/cutlass_gemm: cutlass_gemm/cutlass_gemm.cu | bin
+	$(NVCC) -O3 -std=c++17 -arch=$(ARCH) --expt-relaxed-constexpr -I$(CUTLASS_DIR)/include \
+	    -I$(CUTLASS_DIR)/tools/util/include $< -o $@ -lcublas
+
+cutlass: bin/cutlass_gemm
+	mkdir -p results/cutlass
+	./bin/cutlass_gemm --csv results/cutlass/cutlass_gemm.csv
+
+# Triton + PyTorch (pip install torch triton): tests, then benchmarks into results/triton/
+triton-test:
+	cd torch_triton && python test_triton.py --data ../$(DATA)
+
+triton-bench:
+	cd torch_triton && python bench_triton.py --data ../$(DATA) --out ../results/triton
+
 clean:
 	rm -rf bin
 
-.PHONY: all test run sweep bench cpu-test profile clean
+.PHONY: all test run sweep bench cpu-test profile cutlass triton-test triton-bench clean

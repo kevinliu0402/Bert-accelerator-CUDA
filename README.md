@@ -164,3 +164,47 @@ ARCH=sm_75 ./perf/run_perf.sh        # or open perf/colab_perf.ipynb on Colab
 python3 perf/wavefront_model.py       # shared-memory wavefront model vs Nsight Compute
 STAGES=3 ./perf/run_perf.sh          # rerun only the register sweep
 ```
+
+## Triton and CUTLASS (`torch_triton/`, `cutlass_gemm/`)
+
+The same model was rebuilt two more ways:
+- **Triton kernels** wrapped as PyTorch custom ops: an autotuned GEMM with a fused bias, GELU/tanh and residual epilogue, and a FlashAttention-style attention kernel with an online softmax that reads Q, K and V straight from the fused QKV output.
+- **CUTLASS 2.x device GEMMs**: FP16 tensor-core (Sm75 16×8×8) and FP32 SIMT GEMMs, with bias and GELU fused through `LinearCombinationGeneric`.
+
+All numbers below come from one Colab Tesla T4 session (CUDA 13.0, torch 2.14.1, Triton 3.8.0, CUTLASS 5c179ed). The full tables are in `results/TRITON_CUTLASS_SUMMARY.md`.
+
+**Correctness.** All 93 Triton checks pass:
+- 84 GEMM shapes and epilogues, including off-tile shapes such as 37×70×50, and the 1-row and 2-column cases.
+- Masked attention in FP32 and FP16.
+- The whole model in FP32 and FP16, 10/10 correct both times. The FP32 logit error is 2.5e-6 against a float64 reference.
+- A batch of 64.
+- `torch.compile(fullgraph=True)` over the custom ops.
+
+The CUTLASS GEMMs pass a double-precision CPU reference with 0 failures.
+
+Timings are CUDA-graph replays unless marked otherwise, so they are close to GPU time. T4 clocks vary from run to run; the whole-model numbers moved by more than 2× between two sessions at small batches, so only results that held in both runs are stated here.
+
+- **Triton FP32 GEMM:**
+  - It reached 82–100% of cuBLAS for M ≥ 2048 (64 and 256 sentences).
+  - The fused bias + GELU epilogue was 1.25–1.31× faster than cuBLAS `addmm` followed by a separate GELU kernel at 64–256 sentences.
+- **Triton FP16 does not use tensor cores on the T4.**
+  - FP16 ran at about FP32 speed (15–55% of cuBLAS FP16).
+  - None of the 198 PTX files Triton generated contains `mma.sync`. On sm_75, Triton 3.8 lowers FP16 `tl.dot` to FP32 FMAs.
+- **CUTLASS gives the tensor-core path on the T4.**
+  - The FP16 GEMM ran at 91–133% of cuBLAS `GemmEx` for M ≥ 2048, peaking at 16.4 TFLOP/s on FFN1 with a 128×128 tile.
+  - The 64×64 tile won at small M, where the 128×128 tile left SMs idle.
+  - The CUTLASS numbers include the fused bias; cuBLAS's are GEMM only.
+- **Launch overhead dominates small batches.**
+  - An eager Triton launch from Python cost about 60–70 µs, against 7–23 µs of GPU time for the same GEMM at 1–10 sentences.
+  - Replaying all 7 Triton kernels as one CUDA graph removed that overhead.
+- **Attention:**
+  - At 1 and 10 sentences, the Triton kernel took about 10 µs against 15–21 µs for PyTorch SDPA, both graph-replayed.
+  - At 256 sentences in FP16, SDPA was faster (79 µs against 203 µs), again because Triton has no tensor-core path on sm_75.
+- **Whole model, 256 sentences, FP32:**
+  - The Triton model was 1.5× faster than eager PyTorch (1394 µs against 2130 µs) and 1.3× faster than `torch.compile` (1764 µs).
+  - Both sessions agreed within 2%.
+
+```bash
+bash scripts/run_triton_cutlass.sh data   # on a CUDA machine: env, CUDA baseline, CUTLASS, Triton tests + benchmarks, summary
+# or open notebooks/colab_triton_cutlass.ipynb on Colab
+```
