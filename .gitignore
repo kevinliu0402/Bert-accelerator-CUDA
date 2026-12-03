@@ -4,6 +4,10 @@ results/*
 !results/perf/
 !results/triton/
 !results/cutlass/
+!results/tensorrt/
+results/tensorrt/*.engine
+results/tensorrt/*.onnx
+results/tensorrt/*.cache
 results/perf/sass_*.txt
 results/perf/ncu/*.ncu-rep
 results/perf/ncu/*.log

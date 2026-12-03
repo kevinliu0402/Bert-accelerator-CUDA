@@ -1,0 +1,9 @@
+impl,correct,agree_fp64,max_abs_logit_err
+eager_fp32,10,10,8.851e-07
+eager_fp16,10,10,2.601e-03
+torch_compile_fp32,10,10,1.347e-06
+triton_fp32,10,10,2.505e-06
+trt_fp16,10,10,4.240e-03
+trt_fp32,10,10,1.326e-06
+trt_int8_calib,10,10,4.240e-03
+trt_int8_modelopt,9,9,8.372e-02

@@ -1,0 +1,754 @@
+{
+ "Layers": [
+  {
+   "Name": "__mye2729_0_myl0_0",
+   "LayerType": "shape_call",
+   "Inputs": [],
+   "Outputs": [],
+   "TacticName": "",
+   "StreamId": 0,
+   "Metadata": ""
+  },
+  {
+   "Name": "__myl_ReshCastLtReshCastSumReshNot_myl0_1",
+   "LayerType": "kgen",
+   "Inputs": [
+    {
+     "Name": "masks",
+     "Dimensions": [
+      -1
+     ],
+     "Format/Datatype": "Int32"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "__myln_k_arg__bb1_12_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      1
+     ],
+     "Format/Datatype": "Int32"
+    },
+    {
+     "Name": "__myln_k_arg__bb1_11_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      1,
+      32
+     ],
+     "Format/Datatype": "Bool"
+    }
+   ],
+   "TacticName": "__myl_ReshCastLtReshCastSumReshNot_0x78a86eb935c4f31d57937b3e7d134088",
+   "StreamId": 0,
+   "Metadata": "[ONNX Layer: /Unsqueeze_3]\u001f[ONNX Layer: /Cast_1]\u001f[ONNX Layer: /Unsqueeze_4]\u001e[ONNX Layer: /Unsqueeze_5]\u001f[ONNX Layer: /Not]\u001f[ONNX Layer: /Less]"
+  },
+  {
+   "Name": "__myl_ReshReplConcNeqCastIotaEqlSeleOr_myl0_2",
+   "LayerType": "kgen",
+   "Inputs": [
+    {
+     "Name": "__myln_k_arg__bb1_12_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      1
+     ],
+     "Format/Datatype": "Int32"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "__myln_k_arg__bb1_14_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      2
+     ],
+     "Format/Datatype": "Bool"
+    },
+    {
+     "Name": "__myln_k_arg__bb1_15_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      2
+     ],
+     "Format/Datatype": "Int32"
+    },
+    {
+     "Name": "__myln_k_arg__bb1_13_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      2
+     ],
+     "Format/Datatype": "Int32"
+    }
+   ],
+   "TacticName": "__myl_ReshReplConcNeqCastIotaEqlSeleOr_0x694c09dc9f2f7fd4f8bd589f6b8afa41",
+   "StreamId": 0,
+   "Metadata": ""
+  },
+  {
+   "Name": "__myl_Cums_myl0_3",
+   "LayerType": "kgen",
+   "Inputs": [
+    {
+     "Name": "__myln_k_arg__bb1_13_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      2
+     ],
+     "Format/Datatype": "Int32"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "__myln_k_arg__bb1_16_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      2
+     ],
+     "Format/Datatype": "Int32"
+    }
+   ],
+   "TacticName": "__myl_Cums_0x5b48ac2354afaffaf38d0ad9da728e3c",
+   "StreamId": 0,
+   "Metadata": ""
+  },
+  {
+   "Name": "__myl_Sele_myl0_4",
+   "LayerType": "kgen",
+   "Inputs": [
+    {
+     "Name": "__myln_k_arg__bb1_14_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      2
+     ],
+     "Format/Datatype": "Bool"
+    },
+    {
+     "Name": "__myln_k_arg__bb1_16_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      2
+     ],
+     "Format/Datatype": "Int32"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "__myln_k_arg__bb1_17_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      2
+     ],
+     "Format/Datatype": "Int32"
+    }
+   ],
+   "TacticName": "__myl_Sele_0xd9aee50aeb44b72014c19bfa058f607d",
+   "StreamId": 0,
+   "Metadata": ""
+  },
+  {
+   "Name": "__myl_Repl_myl0_5",
+   "LayerType": "kgen",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Name": "/Less_output_0.1_sca_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      2
+     ],
+     "Format/Datatype": "Int32"
+    }
+   ],
+   "TacticName": "__myl_Repl_0xd40057b4d40b8266782e0acbe8825c37",
+   "StreamId": 0,
+   "Metadata": ""
+  },
+  {
+   "Name": "__myl_Scat_myl0_6",
+   "LayerType": "kgen",
+   "Inputs": [
+    {
+     "Name": "/Less_output_0.1_sca_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      2
+     ],
+     "Format/Datatype": "Int32"
+    },
+    {
+     "Name": "__myln_k_arg__bb1_17_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      2
+     ],
+     "Format/Datatype": "Int32"
+    },
+    {
+     "Name": "__myln_k_arg__bb1_15_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      2
+     ],
+     "Format/Datatype": "Int32"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "/Less_output_0.1_sca_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      2
+     ],
+     "Format/Datatype": "Int32"
+    }
+   ],
+   "TacticName": "__myl_Scat_0x4cab979ce97b029aabf5877e90b55641",
+   "StreamId": 0,
+   "Metadata": ""
+  },
+  {
+   "Name": "__myl_SlicMaxConc_myl0_7",
+   "LayerType": "kgen",
+   "Inputs": [
+    {
+     "Name": "__myln_k_arg__bb1_16_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      2
+     ],
+     "Format/Datatype": "Int32"
+    },
+    {
+     "Name": "/Less_output_0.1_sca_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      2
+     ],
+     "Format/Datatype": "Int32"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "__mye12092_22_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      3
+     ],
+     "Format/Datatype": "Int32"
+    }
+   ],
+   "TacticName": "__myl_SlicMaxConc_0xedb7b0250f3f75e35ba4615bc8d31f6c",
+   "StreamId": 0,
+   "Metadata": ""
+  },
+  {
+   "Name": "__myl_MulMinMaxRounCastReshReshTran_myl0_8",
+   "LayerType": "kgen",
+   "Inputs": [
+    {
+     "Name": "x",
+     "Dimensions": [
+      -1,
+      32,
+      128
+     ],
+     "Format/Datatype": "Float"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "__tran12574_myl0",
+     "Dimensions": [
+      32,
+      -1,
+      128
+     ],
+     "Format/Datatype": "Int8"
+    },
+    {
+     "Name": "__myln_k_arg__bb1_20_myl0",
+     "Dimensions": [
+      -1,
+      32,
+      128
+     ],
+     "Format/Datatype": "Int8"
+    }
+   ],
+   "TacticName": "__myl_MulMinMaxRounCastReshReshTran_0x068b8b56999848e1d8e5f8263871321d_vec",
+   "StreamId": 0,
+   "Metadata": "[ONNX Layer: x_QuantizeLinear]"
+  },
+  {
+   "Name": "/MatMul_2+/MatMul_1+/MatMul_myl0_9",
+   "LayerType": "gemm",
+   "Inputs": [
+    {
+     "Name": "__tran12574_myl0",
+     "Dimensions": [
+      -1,
+      128
+     ],
+     "Format/Datatype": "Int8"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "__mye9780_myl0",
+     "Dimensions": [
+      3,
+      -1,
+      128
+     ],
+     "Format/Datatype": "Int8"
+    }
+   ],
+   "TacticName": "sm75_xmma_gemm_i8i8_i8i32_f32_tn_n_tilesize128x64x64_stage1_warpsize2x2x1_tensor8x8x16",
+   "StreamId": 0,
+   "Metadata": "[ONNX Layer: /MatMul_2]\u001f[ONNX Layer: x_DequantizeLinear]\u001f[ONNX Layer: vw_DequantizeLinear]\u001f[ONNX Layer: /Transpose_1_output_0_QuantizeLinear]\u001f[ONNX Layer: /Add_2]\u001f[ONNX Layer: /MatMul_1]\u001f[ONNX Layer: kw_DequantizeLinear]\u001f[ONNX Layer: /Transpose_2_output_0_QuantizeLinear]\u001f[ONNX Layer: /Add_1]\u001f[ONNX Layer: /MatMul]\u001f[ONNX Layer: qw_DequantizeLinear]\u001f[ONNX Layer: /Transpose_output_0_QuantizeLinear]\u001f[ONNX Layer: /Add]\u001f[ONNX Layer: vw_QuantizeLinear]\u001f[ONNX Layer: qw_QuantizeLinear]\u001f[ONNX Layer: kw_QuantizeLinear]"
+  },
+  {
+   "Name": "__mye13834_myl0_10",
+   "LayerType": "reshape",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Name": "__mye13832_myl0",
+     "Dimensions": [
+      1
+     ],
+     "Format/Datatype": "Int64"
+    }
+   ],
+   "TacticName": "",
+   "StreamId": 0,
+   "Metadata": ""
+  },
+  {
+   "Name": "cast_hvar^13830i64_myl0_11",
+   "LayerType": "cast",
+   "Inputs": [
+    {
+     "Name": "__mye13832_myl0",
+     "Dimensions": [
+      1
+     ],
+     "Format/Datatype": "Int64"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "hvar^13830i64_myl0",
+     "Dimensions": [
+      1
+     ],
+     "Format/Datatype": "Int64"
+    }
+   ],
+   "TacticName": "",
+   "StreamId": 0,
+   "Metadata": ""
+  },
+  {
+   "Name": "__mye13865_myl0_12",
+   "LayerType": "reshape",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Name": "__mye13863_myl0",
+     "Dimensions": [
+      1
+     ],
+     "Format/Datatype": "Int64"
+    }
+   ],
+   "TacticName": "",
+   "StreamId": 0,
+   "Metadata": ""
+  },
+  {
+   "Name": "cast_hvar^13861i64_myl0_13",
+   "LayerType": "cast",
+   "Inputs": [
+    {
+     "Name": "__mye13863_myl0",
+     "Dimensions": [
+      1
+     ],
+     "Format/Datatype": "Int64"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "hvar^13861i64_myl0",
+     "Dimensions": [
+      1
+     ],
+     "Format/Datatype": "Int64"
+    }
+   ],
+   "TacticName": "",
+   "StreamId": 0,
+   "Metadata": ""
+  },
+  {
+   "Name": "_gemm_mha_v2_myl0_14",
+   "LayerType": "kgen",
+   "Inputs": [
+    {
+     "Name": "__mye9780_myl0",
+     "Dimensions": [
+      -1,
+      32,
+      64
+     ],
+     "Format/Datatype": "Int8"
+    },
+    {
+     "Name": "__mye9780_myl0",
+     "Dimensions": [
+      -1,
+      64,
+      32
+     ],
+     "Format/Datatype": "Int8"
+    },
+    {
+     "Name": "__myln_k_arg__bb1_11_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      1,
+      32
+     ],
+     "Format/Datatype": "Bool"
+    },
+    {
+     "Name": "__mye9780_myl0",
+     "Dimensions": [
+      -1,
+      32,
+      64
+     ],
+     "Format/Datatype": "Int8"
+    },
+    {
+     "Name": "__mye12092_22_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      3
+     ],
+     "Format/Datatype": "Int32"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "__mye12092_myl0",
+     "Dimensions": [
+      -1,
+      32,
+      64
+     ],
+     "Format/Datatype": "Int8"
+    }
+   ],
+   "TacticName": "_gemm_mha_v2_0x1f857ceeb4e852e52815bf9197a13eab",
+   "StreamId": 0,
+   "Metadata": "[ONNX Layer: /MatMul_4]\u001f[ONNX Layer: /Cast_4_output_0_DequantizeLinear]\u001f[ONNX Layer: /Transpose_1_output_0_DequantizeLinear]\u001f[ONNX Layer: /Reshape_3_output_0_QuantizeLinear]\u001f[ONNX Layer: /Cast_4_output_0_QuantizeLinear]\u001f[ONNX Layer: /Softmax]\u001f[ONNX Layer: /Where]\u001f[ONNX Layer: /Add_3]\u001f[ONNX Layer: /Div]\u001f[ONNX Layer: /MatMul_3]\u001f[ONNX Layer: /Transpose_output_0_DequantizeLinear]\u001f[ONNX Layer: /Transpose_2_output_0_DequantizeLinear]"
+  },
+  {
+   "Name": "/MatMul_5_myl0_15",
+   "LayerType": "gemm",
+   "Inputs": [
+    {
+     "Name": "__mye12092_myl0",
+     "Dimensions": [
+      -1,
+      128
+     ],
+     "Format/Datatype": "Int8"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "__mye8595_q8_myl0",
+     "Dimensions": [
+      -1,
+      128
+     ],
+     "Format/Datatype": "Int8"
+    }
+   ],
+   "TacticName": "sm75_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x64x64_stage1_warpsize2x2x1_g1_tensor8x8x16_simple_t1r1s1",
+   "StreamId": 0,
+   "Metadata": "[ONNX Layer: /MatMul_5]\u001f[ONNX Layer: /Reshape_3_output_0_DequantizeLinear]\u001f[ONNX Layer: dw_DequantizeLinear]\u001f[ONNX Layer: /MatMul_5_output_0_QuantizeLinear]\u001f[ONNX Layer: dw_QuantizeLinear]"
+  },
+  {
+   "Name": "__myl_CastMulTranReshCastMulAddAddMulMinMaxRounCast_myl0_16",
+   "LayerType": "kgen",
+   "Inputs": [
+    {
+     "Name": "__myln_k_arg__bb1_20_myl0",
+     "Dimensions": [
+      -1,
+      32,
+      128
+     ],
+     "Format/Datatype": "Int8"
+    },
+    {
+     "Name": "__mye8595_q8_myl0",
+     "Dimensions": [
+      32,
+      -1,
+      128
+     ],
+     "Format/Datatype": "Int8"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "/Add_5_output_0_QuantizeLinear_Output.1_myl0",
+     "Dimensions": [
+      -1,
+      32,
+      128
+     ],
+     "Format/Datatype": "Int8"
+    }
+   ],
+   "TacticName": "__myl_CastMulTranReshCastMulAddAddMulMinMaxRounCast_0x45d355f6bb9400ed579a788856691cea_vec",
+   "StreamId": 0,
+   "Metadata": "[ONNX Layer: /MatMul_5_output_0_DequantizeLinear]\u001f[ONNX Layer: /Add_5_output_0_QuantizeLinear]\u001f[ONNX Layer: /Add_4]\u001f[ONNX Layer: /Add_5]\u001f[ONNX Layer: x_DequantizeLinear]"
+  },
+  {
+   "Name": "/MatMul_6_myl0_17",
+   "LayerType": "gemm",
+   "Inputs": [
+    {
+     "Name": "/Add_5_output_0_QuantizeLinear_Output.1_myl0",
+     "Dimensions": [
+      -1,
+      128
+     ],
+     "Format/Datatype": "Int8"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "__mye8601_q8_26_myl0",
+     "Dimensions": [
+      -1,
+      512
+     ],
+     "Format/Datatype": "Int8"
+    }
+   ],
+   "TacticName": "turing_int8_i8816cudnn_int8_128x128_ldg16_relu_interior_gelu_nt_v1",
+   "StreamId": 0,
+   "Metadata": "[ONNX Layer: /MatMul_6]\u001f[ONNX Layer: /Add_5_output_0_DequantizeLinear]\u001f[ONNX Layer: f1w_DequantizeLinear]\u001f[ONNX Layer: /Mul_5_output_0_QuantizeLinear]\u001f[ONNX Layer: /Mul_5]\u001f[ONNX Layer: /Mul_4]\u001f[ONNX Layer: /Add_8]\u001f[ONNX Layer: /Tanh]\u001f[ONNX Layer: /Mul_3]\u001f[ONNX Layer: /Add_7]\u001f[ONNX Layer: /Mul_2]\u001f[ONNX Layer: /Mul_1]\u001f[ONNX Layer: /Mul]\u001f[ONNX Layer: /Add_6]\u001f[ONNX Layer: f1w_QuantizeLinear]"
+  },
+  {
+   "Name": "/MatMul_7_myl0_18",
+   "LayerType": "gemm",
+   "Inputs": [
+    {
+     "Name": "__mye8601_q8_26_myl0",
+     "Dimensions": [
+      -1,
+      512
+     ],
+     "Format/Datatype": "Int8"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "__mye8601_q8_myl0",
+     "Dimensions": [
+      -1,
+      128
+     ],
+     "Format/Datatype": "Int8"
+    }
+   ],
+   "TacticName": "sm75_xmma_gemm_i8i8_i8i32_f32_tn_n_tilesize128x64x64_stage1_warpsize2x2x1_tensor8x8x16",
+   "StreamId": 0,
+   "Metadata": "[ONNX Layer: /MatMul_7]\u001f[ONNX Layer: /Mul_5_output_0_DequantizeLinear]\u001f[ONNX Layer: f2w_DequantizeLinear]\u001f[ONNX Layer: /MatMul_7_output_0_QuantizeLinear]\u001f[ONNX Layer: f2w_QuantizeLinear]"
+  },
+  {
+   "Name": "__myl_CastMulCastMulAddAddSlic_myl0_19",
+   "LayerType": "kgen",
+   "Inputs": [
+    {
+     "Name": "/Add_5_output_0_QuantizeLinear_Output.1_myl0",
+     "Dimensions": [
+      -1,
+      32,
+      128
+     ],
+     "Format/Datatype": "Int8"
+    },
+    {
+     "Name": "__mye8601_q8_myl0",
+     "Dimensions": [
+      -1,
+      32,
+      128
+     ],
+     "Format/Datatype": "Int8"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "__mye5250.1_myl0",
+     "Dimensions": [
+      -1,
+      1,
+      128
+     ],
+     "Format/Datatype": "Float"
+    }
+   ],
+   "TacticName": "__myl_CastMulCastMulAddAddSlic_0xbbdd9ee2bb00ea96a0f2047dc19be57e",
+   "StreamId": 0,
+   "Metadata": "[ONNX Layer: /MatMul_7_output_0_DequantizeLinear]\u001f[ONNX Layer: /Add_9]\u001f[ONNX Layer: /Add_10]\u001f[ONNX Layer: /Add_5_output_0_DequantizeLinear]\u001f[ONNX Layer: /Gather_1]"
+  },
+  {
+   "Name": "/MatMul_8_myl0_20",
+   "LayerType": "gemm",
+   "Inputs": [
+    {
+     "Name": "__mye5250.1_myl0",
+     "Dimensions": [
+      -1,
+      128
+     ],
+     "Format/Datatype": "Float"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "__myln_k_arg__bb1_29_myl0",
+     "Dimensions": [
+      -1,
+      128
+     ],
+     "Format/Datatype": "Float"
+    }
+   ],
+   "TacticName": "turing_sgemm_32x32_sliced1x4_nn_v1",
+   "StreamId": 0,
+   "Metadata": "[ONNX Layer: /MatMul_8]"
+  },
+  {
+   "Name": "__myl_AddTanh_myl0_21",
+   "LayerType": "kgen",
+   "Inputs": [
+    {
+     "Name": "__myln_k_arg__bb1_29_myl0",
+     "Dimensions": [
+      -1,
+      128
+     ],
+     "Format/Datatype": "Float"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "logits_pre_cast.1_30_myl0",
+     "Dimensions": [
+      -1,
+      128
+     ],
+     "Format/Datatype": "Float"
+    }
+   ],
+   "TacticName": "__myl_AddTanh_0x68bb831ff6b6841af54957d1e4cd10ee",
+   "StreamId": 0,
+   "Metadata": "[ONNX Layer: /Add_11]\u001f[ONNX Layer: /Tanh_1]"
+  },
+  {
+   "Name": "/MatMul_9_myl0_22",
+   "LayerType": "gemm",
+   "Inputs": [
+    {
+     "Name": "logits_pre_cast.1_30_myl0",
+     "Dimensions": [
+      -1,
+      128
+     ],
+     "Format/Datatype": "Float"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "__myln_k_arg__bb1_31_myl0",
+     "Dimensions": [
+      -1,
+      2
+     ],
+     "Format/Datatype": "Float"
+    }
+   ],
+   "TacticName": "turing_sgemm_32x32_sliced1x4_relu_nn_v1",
+   "StreamId": 0,
+   "Metadata": "[ONNX Layer: /MatMul_9]\u001f[ONNX Layer: /Add_12]"
+  },
+  {
+   "Name": "__myl_Cast_myl0_23",
+   "LayerType": "kgen",
+   "Inputs": [
+    {
+     "Name": "__myln_k_arg__bb1_31_myl0",
+     "Dimensions": [
+      -1,
+      2
+     ],
+     "Format/Datatype": "Float"
+    }
+   ],
+   "Outputs": [
+    {
+     "Name": "logits",
+     "Dimensions": [
+      -1,
+      2
+     ],
+     "Format/Datatype": "Float"
+    }
+   ],
+   "TacticName": "__myl_Cast_0x099b4e164f7b3d7fe3b6b971c155c8da",
+   "StreamId": 0,
+   "Metadata": "[ONNX Layer: logits_cast_to_fp32]"
+  }
+ ],
+ "Bindings": [
+  "x",
+  "masks",
+  "logits"
+ ]
+}

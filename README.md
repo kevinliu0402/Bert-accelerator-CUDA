@@ -23,6 +23,7 @@ This project runs the single-block BERT sentiment classifier from the CSEE 4868 
 | `apps/bert_infer.cu` | Accuracy, logit error, and latency for each kernel, and the fixed-point precision sweep. |
 | `bench/bench_gemm.cu` | GEMM throughput from 1 to 256 sentences, compared with cuBLAS. |
 | `scripts/profile.sh` | Nsight Compute and Nsight Systems profiling. |
+| `tensorrt/` | ONNX export, TensorRT FP32/FP16/INT8 engine builds (including TensorRT Model Optimizer INT8), and an accuracy and latency benchmark against PyTorch and Triton. |
 
 ### GEMM kernels
 
@@ -207,4 +208,41 @@ Timings are CUDA-graph replays unless marked otherwise, so they are close to GPU
 ```bash
 bash scripts/run_triton_cutlass.sh data   # on a CUDA machine: env, CUDA baseline, CUTLASS, Triton tests + benchmarks, summary
 # or open notebooks/colab_triton_cutlass.ipynb on Colab
+```
+
+## TensorRT (`tensorrt/`)
+
+The PyTorch model (`EagerBert`) is exported to ONNX with a dynamic batch dimension (91 nodes, batch 1–256) and built into TensorRT engines:
+- **FP32** and **FP16** engines from the plain ONNX.
+- **INT8 via TensorRT Model Optimizer** (ModelOpt 0.48): ONNX post-training quantization with entropy calibration inserts Q/DQ nodes (11 quantized nodes), and TensorRT builds an explicitly quantized engine.
+- **INT8 via the legacy implicit calibrator**, for comparison.
+
+All numbers come from one Colab Tesla T4 session (TensorRT 10.16, CUDA 13.0, torch 2.14.1, Triton 3.8.0). Every implementation was timed in the same process on GPU-resident inputs, as CUDA-graph replays (best of 5 × 200). The full tables and per-layer engine dumps are in `results/tensorrt/`.
+
+**Accuracy on the 10 course sentences (float64 reference).**
+- TensorRT FP32: 10/10, max logit error 1.3e-6. TensorRT FP16: 10/10, 4.2e-3.
+- ModelOpt INT8: 9/10, max logit error 8.4e-2; one sentence flips class. Calibration used the same 10 sentences (the only real inputs available), so this is an in-sample check, not a held-out accuracy.
+
+**What TensorRT fused** (from the engine inspector, batch-64 profile):
+- The three Q, K and V projections become one GEMM.
+- In FP16 and INT8, the whole masked attention (QKᵀ, scale, mask, softmax, ×V) becomes a single fused multi-head-attention kernel (`_gemm_mha_v2`).
+- The dense and FFN2 GEMMs absorb their bias and residual add (`FcAddAdd`), and the pooler GEMM absorbs its tanh (`FcTanh`).
+- The FP32 engine has 17 layers; FP16 has 23, of which 7 are small int32 kernels that turn the mask lengths into the fused attention's sequence metadata.
+
+**The legacy INT8 calibrator produced no INT8 layers.** Its engine is layer-for-layer the FP16 engine (same kernels, same accuracy, same latency), because TensorRT 10 kept every layer in FP16. Only the explicit Q/DQ model from ModelOpt runs INT8: QKV, attention, dense, FFN1 and FFN2 GEMMs in INT8, pooler and classifier in FP32.
+
+**Latency, 256 sentences (CUDA graph, µs):**
+
+| eager FP32 | torch.compile FP32 | Triton FP32 | TensorRT FP32 | eager FP16 | TensorRT FP16 | TensorRT INT8 (ModelOpt) |
+|---|---|---|---|---|---|---|
+| 1921 | 1537 | 1323 | 1409 | 891 | 406 | 292 |
+
+- TensorRT FP16 is 2.2× faster than eager PyTorch FP16, mostly from the fused attention and the tensor-core GEMMs.
+- ModelOpt INT8 is another 1.39× over TensorRT FP16, and 6.6× faster than eager FP32.
+- In FP32, TensorRT (1409 µs) does not beat the hand-written Triton model (1323 µs): with no tensor cores in FP32 on the T4, both are bound by the same SIMT GEMMs.
+- At 1–10 sentences every engine is launch- and latency-bound (61–65 µs for TensorRT FP16 and INT8, against 83–109 µs for eager FP16). These small-batch numbers come from one session, and earlier runs showed small-batch timings on the T4 can vary a lot between sessions.
+
+```bash
+bash scripts/run_tensorrt.sh data   # on a CUDA machine: installs TensorRT 10 + ModelOpt, exports ONNX, builds engines, benchmarks
+# or open notebooks/colab_tensorrt.ipynb on Colab
 ```

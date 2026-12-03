@@ -1,0 +1,6 @@
+{
+ "fp32": 17,
+ "fp16": 23,
+ "int8_calib": 23,
+ "int8_modelopt": 24
+}

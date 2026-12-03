@@ -1,0 +1,46 @@
+W1203 06:46:59.619000 2331 torch/_inductor/utils.py:1806] [0/0] Not enough SMs to use max_autotune_gemm mode
+[12/03/2026-06:47:47] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/03/2026-06:47:47] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/03/2026-06:47:47] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/03/2026-06:47:47] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+{'impl': 'eager_fp32', 'correct': 10, 'agree_fp64': 10, 'max_abs_logit_err': '8.851e-07'}
+{'impl': 'eager_fp16', 'correct': 10, 'agree_fp64': 10, 'max_abs_logit_err': '2.601e-03'}
+{'impl': 'torch_compile_fp32', 'correct': 10, 'agree_fp64': 10, 'max_abs_logit_err': '1.347e-06'}
+{'impl': 'triton_fp32', 'correct': 10, 'agree_fp64': 10, 'max_abs_logit_err': '2.505e-06'}
+{'impl': 'trt_fp16', 'correct': 10, 'agree_fp64': 10, 'max_abs_logit_err': '4.240e-03'}
+{'impl': 'trt_fp32', 'correct': 10, 'agree_fp64': 10, 'max_abs_logit_err': '1.326e-06'}
+{'impl': 'trt_int8_calib', 'correct': 10, 'agree_fp64': 10, 'max_abs_logit_err': '4.240e-03'}
+{'impl': 'trt_int8_modelopt', 'correct': 9, 'agree_fp64': 9, 'max_abs_logit_err': '8.372e-02'}
+{'batch': 1, 'impl': 'eager_fp32', 'us': '810.9', 'us_graph': '161.8'}
+{'batch': 1, 'impl': 'eager_fp16', 'us': '879.0', 'us_graph': '83.0'}
+{'batch': 1, 'impl': 'torch_compile_fp32', 'us': '459.5', 'us_graph': '124.8'}
+{'batch': 1, 'impl': 'triton_fp32', 'us': '858.5', 'us_graph': '95.3'}
+{'batch': 1, 'impl': 'trt_fp16', 'us': '97.7', 'us_graph': '61.1'}
+{'batch': 1, 'impl': 'trt_fp32', 'us': '137.7', 'us_graph': '132.3'}
+{'batch': 1, 'impl': 'trt_int8_calib', 'us': '97.2', 'us_graph': '61.2'}
+{'batch': 1, 'impl': 'trt_int8_modelopt', 'us': '94.9', 'us_graph': '63.6'}
+{'batch': 10, 'impl': 'eager_fp32', 'us': '857.7', 'us_graph': '157.8'}
+{'batch': 10, 'impl': 'eager_fp16', 'us': '932.7', 'us_graph': '109.1'}
+{'batch': 10, 'impl': 'torch_compile_fp32', 'us': '447.9', 'us_graph': '91.4'}
+{'batch': 10, 'impl': 'triton_fp32', 'us': '931.7', 'us_graph': '84.0'}
+{'batch': 10, 'impl': 'trt_fp16', 'us': '98.2', 'us_graph': '65.0'}
+{'batch': 10, 'impl': 'trt_fp32', 'us': '146.4', 'us_graph': '141.0'}
+{'batch': 10, 'impl': 'trt_int8_calib', 'us': '100.6', 'us_graph': '64.7'}
+{'batch': 10, 'impl': 'trt_int8_modelopt', 'us': '97.2', 'us_graph': '65.4'}
+{'batch': 64, 'impl': 'eager_fp32', 'us': '825.1', 'us_graph': '499.4'}
+{'batch': 64, 'impl': 'eager_fp16', 'us': '1127.9', 'us_graph': '247.7'}
+{'batch': 64, 'impl': 'torch_compile_fp32', 'us': '477.4', 'us_graph': '337.7'}
+{'batch': 64, 'impl': 'triton_fp32', 'us': '921.1', 'us_graph': '340.1'}
+{'batch': 64, 'impl': 'trt_fp16', 'us': '120.0', 'us_graph': '119.9'}
+{'batch': 64, 'impl': 'trt_fp32', 'us': '348.7', 'us_graph': '356.9'}
+{'batch': 64, 'impl': 'trt_int8_calib', 'us': '120.9', 'us_graph': '120.8'}
+{'batch': 64, 'impl': 'trt_int8_modelopt', 'us': '96.5', 'us_graph': '88.8'}
+{'batch': 256, 'impl': 'eager_fp32', 'us': '1919.6', 'us_graph': '1920.7'}
+{'batch': 256, 'impl': 'eager_fp16', 'us': '903.8', 'us_graph': '890.7'}
+{'batch': 256, 'impl': 'torch_compile_fp32', 'us': '1540.2', 'us_graph': '1537.3'}
+{'batch': 256, 'impl': 'triton_fp32', 'us': '1329.9', 'us_graph': '1322.9'}
+{'batch': 256, 'impl': 'trt_fp16', 'us': '414.5', 'us_graph': '406.3'}
+{'batch': 256, 'impl': 'trt_fp32', 'us': '1411.5', 'us_graph': '1409.0'}
+{'batch': 256, 'impl': 'trt_int8_calib', 'us': '419.6', 'us_graph': '416.5'}
+{'batch': 256, 'impl': 'trt_int8_modelopt', 'us': '293.9', 'us_graph': '292.2'}
+wrote ../results/tensorrt/TENSORRT_SUMMARY.md

@@ -1,0 +1,234 @@
+/content/bert-cuda/tensorrt/build_engines.py:83: DeprecationWarning: Use Deprecated in TensorRT 10.1. Superseded by explicit quantization. instead.
+  cfg.int8_calibrator = calib
+/content/bert-cuda/tensorrt/build_engines.py:84: DeprecationWarning: Use Deprecated in TensorRT 10.1. Superseded by explicit quantization. instead.
+  cfg.set_calibration_profile(prof)
+[12/03/2026-06:45:37] [TRT] [W] Heuristics has been ignored in this builder run. This feature is only supported on Ampere and beyond.
+[12/03/2026-06:45:51] [TRT] [W] Missing scale and zero-point for tensor masks, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/03/2026-06:45:51] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_castHelper_42_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/03/2026-06:45:51] [TRT] [W] Missing scale and zero-point for tensor /Unsqueeze_3_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/03/2026-06:45:51] [TRT] [W] Missing scale and zero-point for tensor /Cast_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/03/2026-06:45:51] [TRT] [W] Missing scale and zero-point for tensor /Cast_1_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/03/2026-06:45:51] [TRT] [W] Missing scale and zero-point for tensor /Constant_14_output_0_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/03/2026-06:45:51] [TRT] [W] Missing scale and zero-point for tensor /Less_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/03/2026-06:45:51] [TRT] [W] Missing scale and zero-point for tensor /Unsqueeze_4_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/03/2026-06:45:51] [TRT] [W] Missing scale and zero-point for tensor /Unsqueeze_5_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/03/2026-06:45:51] [TRT] [W] Missing scale and zero-point for tensor /Not_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/03/2026-06:45:51] [TRT] [W] Missing scale and zero-point for tensor /Cast_2_output_0, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/03/2026-06:45:51] [TRT] [W] Missing scale and zero-point for tensor /Constant_17_output_0_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+[12/03/2026-06:45:51] [TRT] [W] Missing scale and zero-point for tensor ONNXTRT_Broadcast_19_output, expect fall back to non-int8 implementation for any layer consuming or producing given tensor
+TensorRT 10.16.1.11 | GPU Tesla T4
+built results/tensorrt/bert_fp32.engine in 4.9 s (1046 KiB), 133 network layers
+  bert_fp32.engine: 17 engine layers -> results/tensorrt/layers_fp32.json
+built results/tensorrt/bert_fp16.engine in 31.6 s (931 KiB), 133 network layers
+  bert_fp16.engine: 23 engine layers -> results/tensorrt/layers_fp16.json
+built results/tensorrt/bert_int8_calib.engine in 43.7 s (940 KiB), 133 network layers
+  bert_int8_calib.engine: 23 engine layers -> results/tensorrt/layers_int8_calib.json
+2026-12-03 06:46:26,572 - [modelopt][onnx] - INFO - Starting quantization process for model: results/tensorrt/bert.onnx
+2026-12-03 06:46:26,572 - [modelopt][onnx] - INFO - Quantization mode: int8
+2026-12-03 06:46:26,572 - [modelopt][onnx] - INFO - Preprocessing the model results/tensorrt/bert.onnx
+2026-12-03 06:46:26,593 - [modelopt][onnx] - INFO - Model has dynamic inputs: ['x', 'masks']
+2026-12-03 06:46:26,664 - [modelopt][onnx] - INFO - Found 0 custom layers and 135 tensors
+2026-12-03 06:46:26,689 - [modelopt][onnx] - INFO - No custom ops found. If that's not correct, please make sure that the 'tensorrt' python package is correctly installed and that the paths to 'libcudnn*.so' and TensorRT 'lib/' are in 'LD_LIBRARY_PATH'. If the custom op is not directly available as a plugin in TensorRT, please also make sure that the path to the compiled '.so' TensorRT plugin is also being given via the  '--trt_plugins' flag (requires TRT 10+).
+2026-12-03 06:46:26,702 - [modelopt][onnx] - INFO - Model is cloned to results/tensorrt/bert_opset19.onnx with opset_version 19
+2026-12-03 06:46:26,859 - [modelopt][onnx] - INFO - Duplicating shared constants
+2026-12-03 06:46:26,859 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
+2026-12-03 06:46:26,872 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int8 quantization
+2026-12-03 06:46:26,878 - [modelopt][onnx] - INFO - No MHA partitions found in the model
+2026-12-03 06:46:26,879 - [modelopt][onnx] - INFO - Starting INT8 quantization with method: entropy
+2026-12-03 06:46:26,884 - [modelopt][onnx] - INFO - Detecting GEMV patterns for TRT optimization
+2026-12-03 06:46:26,889 - [modelopt][onnx] - INFO - Creating ORT InferenceSession
+2026-12-03 06:46:26,889 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-03 06:46:26,890 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-03 06:46:26,890 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-03 06:46:26,890 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 10.16.1.11
+2026-12-03 06:46:26,890 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-03 06:46:26,891 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-03 06:46:26,891 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-03 06:46:26,891 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+[0;93m2026-12-03 06:46:26.899683151 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:855 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+2026-12-03 06:46:27,377 - [modelopt][onnx] - INFO - Scanning for unsupported Conv nodes for quantization
+2026-12-03 06:46:27,377 - [modelopt][onnx] - INFO - Found 0 unsupported Conv nodes for quantization
+2026-12-03 06:46:27,377 - [modelopt][onnx] - INFO - Configuring ORT for ModelOpt ONNX quantization
+2026-12-03 06:46:27,377 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-03 06:46:27,377 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-03 06:46:27,378 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-03 06:46:27,378 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 10.16.1.11
+2026-12-03 06:46:27,378 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-03 06:46:27,378 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-03 06:46:27,379 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-03 06:46:27,379 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+2026-12-03 06:46:27,379 - [modelopt][onnx] - INFO - Quantizable op types: ['Add', 'Mul', 'MatMul']
+2026-12-03 06:46:27,379 - [modelopt][onnx] - INFO - Finding nodes to quantize
+2026-12-03 06:46:27,379 - [modelopt][onnx] - INFO - Building non-residual Add input map
+2026-12-03 06:46:27,379 - [modelopt][onnx] - INFO - Searching for patterns like MHA, LayerNorm, etc
+2026-12-03 06:46:27,380 - [modelopt][onnx] - INFO - Found 0 layer norm partitions
+2026-12-03 06:46:27,380 - [modelopt][onnx] - INFO - Found 0 MHA (QK_AV) Patterns
+2026-12-03 06:46:27,380 - [modelopt][onnx] - INFO - Found 1 non-quantizable partitions
+2026-12-03 06:46:27,380 - [modelopt][onnx] - INFO - Building KGEN/CASK targeted partitions
+2026-12-03 06:46:27,380 - [modelopt][onnx] - INFO - Classifying partition nodes
+2026-12-03 06:46:27,380 - [modelopt][onnx] - INFO - Found 0 Conv->LayerNorm patterns to quantize
+2026-12-03 06:46:27,381 - [modelopt][onnx] - INFO - Found 8 quantizable partition nodes and 2 quantizable KGEN heads
+2026-12-03 06:46:27,381 - [modelopt][onnx] - INFO - Finding quantizable nodes. Initial nodes to quantize: 12
+2026-12-03 06:46:27,381 - [modelopt][onnx] - INFO - Found 0 pooling/window ops
+2026-12-03 06:46:27,381 - [modelopt][onnx] - INFO - Total number of quantizable nodes: 12
+2026-12-03 06:46:27,381 - [modelopt][onnx] - INFO - Final number of nodes to quantize: 10
+2026-12-03 06:46:27,381 - [modelopt][onnx] - INFO - Finding concat eliminated tensors
+2026-12-03 06:46:27,385 - [modelopt][onnx] - INFO - Starting static quantization
+[0;93m2026-12-03 06:46:27.401596643 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:855 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 2345.01it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5366.99it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5829.02it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 4991.57it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5542.73it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 3044.01it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5786.58it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5297.32it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5384.60it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5753.94it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5394.99it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5677.36it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5471.62it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5363.94it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5578.77it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5703.52it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5886.28it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5091.55it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5478.77it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5904.24it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5325.72it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5805.27it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5408.13it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5216.08it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5444.01it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 6042.21it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5583.31it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5365.08it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5733.40it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5107.39it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5758.77it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5427.57it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5743.44it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 4860.46it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5089.83it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5554.55it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5354.05it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5470.83it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5615.70it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5318.97it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5322.72it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 4851.71it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5307.01it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 6393.76it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5557.41it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5656.94it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 6222.49it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5270.70it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5573.41it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5446.36it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5459.36it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5562.74it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5359.75it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5371.19it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 4925.78it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5032.49it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5126.47it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5960.17it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5495.92it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5369.66it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5662.88it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5622.39it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5336.64it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/18 [00:00<?, ?it/s]100%|██████████| 18/18 [00:00<00:00, 5613.19it/s]
+Finding optimal threshold for each tensor using 'entropy' algorithm ...
+Number of tensors : 18
+Number of histogram bins : 128 (The number may increase depends on the data it collects)
+Number of quantized bins : 128
+2026-12-03 06:46:27,805 - [modelopt][onnx] - INFO - Starting post-processing of quantized model
+2026-12-03 06:46:27,812 - [modelopt][onnx] - INFO - Deleting QDQ nodes from marked inputs to make certain operations fusible
+2026-12-03 06:46:27,821 - [modelopt][onnx] - INFO - Converting float tensors to fp16
+WARNING:root:1 ops are not supported in 'float16' in opset 19, skipping those from conversion. Upgrade the model's opset version as follows to run them in low  precision: {'Not': None}.
+2026-12-03 06:46:27,857 - [modelopt][onnx] - WARNING - Found QuantizeLinear/DequantizeLinear nodes. Updating minimum opset from 13 to 19.
+WARNING:modelopt.onnx.autocast:Found QuantizeLinear/DequantizeLinear nodes. Updating minimum opset from 13 to 19.
+2026-12-03 06:46:27,859 - [modelopt][onnx] - WARNING - Shared constants were detected and duplicated accordingly.
+WARNING:modelopt.onnx.autocast:Shared constants were detected and duplicated accordingly.
+2026-12-03 06:46:27,995 - [modelopt][onnx] - INFO - Quantization completed successfully in 1.116307020187378 seconds
+INFO:modelopt.onnx:Quantization completed successfully in 1.116307020187378 seconds
+2026-12-03 06:46:28,002 - [modelopt][onnx] - INFO - Total number of nodes: 121
+INFO:modelopt.onnx:Total number of nodes: 121
+2026-12-03 06:46:28,003 - [modelopt][onnx] - INFO - Total number of quantized nodes: 11
+INFO:modelopt.onnx:Total number of quantized nodes: 11
+2026-12-03 06:46:28,004 - [modelopt][onnx] - INFO - Quantized onnx model is saved as results/tensorrt/bert_int8_qdq.onnx
+INFO:modelopt.onnx:Quantized onnx model is saved as results/tensorrt/bert_int8_qdq.onnx
+2026-12-03 06:46:28,004 - [modelopt][onnx] - INFO - Cleaning up intermediate files
+INFO:modelopt.onnx:Cleaning up intermediate files
+2026-12-03 06:46:28,004 - [modelopt][onnx] - INFO - Validating quantized model
+INFO:modelopt.onnx:Validating quantized model
+2026-12-03 06:46:28,012 - [modelopt][onnx] - INFO - Quantization process completed
+INFO:modelopt.onnx:Quantization process completed
+wrote results/tensorrt/bert_int8_qdq.onnx
+built results/tensorrt/bert_int8_modelopt.engine in 12.5 s (544 KiB), 227 network layers
+  bert_int8_modelopt.engine: 24 engine layers -> results/tensorrt/layers_int8_modelopt.json
